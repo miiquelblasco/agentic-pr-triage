@@ -1,0 +1,23 @@
+# Datos y API
+requests
+python-dotenv
+pandas
+numpy
+pyarrow          # leer los Parquet de AIDev
+huggingface_hub  # descargar AIDev desde Hugging Face
+fsspec           # leer rutas hf:// con pandas
+
+# Visualización
+matplotlib
+seaborn
+
+# Modelado
+scikit-learn==1.8.0  # versión registrada en los modelos .pkl
+lightgbm
+joblib
+
+# App
+streamlit
+
+# Notebooks
+jupyter

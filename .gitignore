@@ -1,0 +1,35 @@
+# Secretos
+.env
+
+# Datos (se regeneran con los notebooks 01 a 06)
+data/raw/*
+data/processed/*
+data/train/*
+data/test/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/train/.gitkeep
+!data/test/.gitkeep
+# Features finales: los necesitan la app y los scripts
+!data/train/train_features.parquet
+!data/test/test_features.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit (secretos locales)
+.streamlit/secrets.toml
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*.pptx
