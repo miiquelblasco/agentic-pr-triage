@@ -1,0 +1,20 @@
+{
+  "titulo": "docs: add Releases and Versioning reference page",
+  "url": "https://github.com/github/gh-aw/pull/23635",
+  "fecha": "2026-12-01",
+  "variables": {
+    "agent": "Copilot",
+    "task_type": "docs",
+    "repo_language": "Go",
+    "repo_license": "MIT",
+    "repo_stars": 5758,
+    "body_len": 1409,
+    "n_files": 3,
+    "n_additions": 155,
+    "n_deletions": 1,
+    "pct_test_files": 0.0,
+    "pct_added_files": 0.3333333333333333,
+    "pct_renamed_files": 0,
+    "pct_removed_files": 0
+  }
+}

@@ -1,3 +1,5 @@
+import re
+
 import pandas as pd
 import requests
 
@@ -17,12 +19,23 @@ def crear_features(agente, tarea, lenguaje, licencia, estrellas, descripcion,
 
 def obtener_pr(url):
     """Pide a la API de GitHub los datos de un PR a partir de su URL."""
-    owner, repo, _, numero = url.rstrip('/').split('/')[-4:]   # .../owner/repo/pull/123
+    coincidencia = re.fullmatch(
+        r"https://github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9_.-]+)/pull/([1-9][0-9]*)/?",
+        url.strip()
+    )
+    if not coincidencia:
+        raise ValueError("Introduce una URL de PR público con el formato https://github.com/organización/repositorio/pull/123.")
+    owner, repo, numero = coincidencia.groups()
     api = f'https://api.github.com/repos/{owner}/{repo}'
-    pr = requests.get(f'{api}/pulls/{numero}').json()
-    ficheros = requests.get(f'{api}/pulls/{numero}/files', params={'per_page': 100}).json()
-    repositorio = requests.get(api).json()
+    with requests.Session() as sesion:
+        def consultar(ruta, params=None):
+            respuesta = sesion.get(api + ruta, params=params, timeout=(5, 15))
+            respuesta.raise_for_status()
+            return respuesta.json()
 
+        pr = consultar(f'/pulls/{numero}')
+        ficheros = consultar(f'/pulls/{numero}/files', {'per_page': 100})
+        repositorio = consultar('')
     nombres = [f['filename'].lower() for f in ficheros]
     return {
         'lenguaje': repositorio['language'] or 'desconocido',            # vacío -> igual que en train
