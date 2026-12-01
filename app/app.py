@@ -22,6 +22,7 @@ def mostrar_riesgo(pr):
     percentil = (riesgos_test < riesgo).mean() * 100   # % de PRs de test con menos riesgo
     st.metric('Percentil de riesgo de rechazo', f'{percentil:.0f}')
     st.progress(percentil / 100)
+    st.write(f'De los PRs de test en esta zona del ranking, se rechazó el **{tasa}** (media: 28 %).')
     st.caption('Esta medida describe la posición del PullRequest en el ranking de riesgo, comparado con 28.030 PRs de agentes. No es una probabilidad de rechazo.')
 
 
